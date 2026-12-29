@@ -1,0 +1,25 @@
+@use "../../styles/mixins" as *;
+
+.plans {
+  display: grid; gap: 1rem;
+  @include from($desktop) { grid-template-columns: 1fr 1fr 1.15fr; gap: 0; }
+}
+.plan {
+  display: flex; flex-direction: column; padding: clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid var(--rule-dark);
+  @include from($desktop) { & + & { border-left: 0; } }
+  h3 { @include display(100%); font-size: 1.5rem; }
+  dl { margin-block: 1.5rem 2rem; }
+  dl div { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--rule-dark); padding-block: 0.75rem; font-size: 0.875rem; }
+  dd { font-weight: 800; text-align: right; }
+  :global(.button) { margin-top: auto; }
+}
+.featured {
+  order: -1; border-color: var(--chalk);
+  dl div { border-color: var(--rule-light); }
+  @include from($desktop) { order: 0; margin-block: -2rem; padding-block: 4.5rem; }
+}
+.top { display: flex; justify-content: space-between; align-items: center; min-height: 2rem; }
+.tag { background: var(--volt); color: var(--obsidian); padding: 0.3rem 0.6rem; }
+.price { @include display; font-size: clamp(4rem, 7vw, 6.5rem); margin-top: 2rem; font-variant-numeric: tabular-nums; }
+.compare { min-height: 3.5rem; margin-top: 1.5rem; font-size: 0.9375rem; }

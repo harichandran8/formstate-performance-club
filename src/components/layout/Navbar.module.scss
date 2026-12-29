@@ -1,0 +1,54 @@
+@use "../../styles/mixins" as *;
+
+.header {
+  position: fixed; inset: 0 0 auto; z-index: 50;
+  height: var(--header);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding-inline: var(--gutter);
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.4s var(--ease), border-color 0.4s var(--ease);
+}
+.solid { background: var(--obsidian); border-color: var(--rule-dark); }
+.logo {
+  position: relative; z-index: 2; display: grid; line-height: 1;
+  strong { @include display(115%); font-size: 1.25rem; letter-spacing: -0.01em; }
+  span { font-size: 0.5625rem; font-weight: 700; letter-spacing: 0.42em; text-transform: uppercase; margin-top: 0.3rem; }
+}
+.toggle {
+  @include label;
+  position: relative; z-index: 2; min-height: 2.75rem; display: flex; align-items: center; gap: 0.75rem;
+  i { width: 1.5rem; height: 0.5rem; border-block: 2px solid currentColor; }
+  &[aria-expanded="true"] i { height: 2px; border-bottom: 0; }
+  @include from($desktop) { display: none; }
+}
+.menu {
+  position: fixed; inset: 0; height: 100dvh; overflow-y: auto;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 2rem;
+  padding: calc(var(--header) + 1rem) var(--gutter) 2rem;
+  background: var(--obsidian);
+  visibility: hidden; clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.55s var(--ease), visibility 0s 0.55s;
+
+  li { border-bottom: 1px solid var(--rule-dark); }
+  li a { @include display; display: flex; align-items: baseline; gap: 1rem; font-size: clamp(2rem, min(11vw, 7.5svh), 4rem); padding-block: 0.6rem; }
+  small { font: 700 0.75rem var(--font-body); color: var(--concrete-light); }
+  a[aria-current] { color: var(--volt); }
+
+  @include from($desktop) {
+    position: static; inset: auto; height: auto; overflow: visible;
+    flex-direction: row; align-items: center; justify-content: flex-end; gap: 2.5rem;
+    padding: 0; background: none; visibility: visible; clip-path: none; transition: none;
+
+    ul { display: flex; gap: clamp(1.25rem, 2.4vw, 2.5rem); }
+    li { border: 0; }
+    li a { @include label; font-stretch: 100%; line-height: 2; padding: 0.25rem 0; position: relative; }
+    li a::after {
+      content: ""; position: absolute; inset: auto 0 0; height: 2px; background: currentColor;
+      transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease);
+    }
+    li a:hover::after, a[aria-current]::after { transform: scaleX(1); }
+    small { display: none; }
+  }
+}
+.open { visibility: visible; clip-path: inset(0); transition: clip-path 0.55s var(--ease); }
+.cta { @include from($desktop) { min-height: 2.75rem; padding-block: 0.6rem; } }

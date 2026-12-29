@@ -1,0 +1,29 @@
+@use "../../styles/mixins" as *;
+
+.grid { display: grid; gap: 3rem; @include from($desktop) { grid-template-columns: 1.3fr 1fr; gap: 5rem; align-items: start; } }
+.title {
+  @include display; font-size: clamp(3.25rem, 9.5vw, 8.5rem);
+  em { font-style: normal; color: var(--volt); display: block; }
+}
+.intro { max-width: 28rem; margin-top: 1.5rem; }
+.form {
+  display: grid; gap: 1.75rem;
+  label { display: block; }
+  input, select {
+    width: 100%; min-height: 3.5rem; background: transparent; border: 0; border-bottom: 1px solid var(--concrete);
+    border-radius: 0; font-size: 1.125rem; padding: 0.5rem 0;
+  }
+  select {
+    appearance: none; padding-right: 2rem; text-overflow: ellipsis;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' fill='none' stroke='%23f2f0e9' stroke-width='1.5'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") no-repeat right center;
+  }
+  option { background: var(--graphite); color: var(--chalk); }
+  input:focus-visible, select:focus-visible { border-color: var(--volt); }
+  [aria-invalid="true"] { border-color: var(--error); }
+}
+.error { color: var(--error); font-size: 0.875rem; margin-top: 0.4rem; }
+.done {
+  display: grid; gap: 1.25rem; justify-items: start; border-top: 2px solid var(--volt); padding-top: 1.5rem;
+  h3 { @include display; font-size: 2.5rem; overflow-wrap: anywhere; }
+  a { text-decoration: underline; }
+}

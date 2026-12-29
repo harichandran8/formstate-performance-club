@@ -1,0 +1,33 @@
+@use "../../styles/mixins" as *;
+
+.grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 0.75rem;
+  @include from($tablet) { column-gap: 1.5rem; }
+  @include from($desktop) { grid-template-columns: repeat(4, 1fr); padding-bottom: 6rem; }
+}
+.coach {
+  min-width: 0;
+  h3 { @include display; font-size: clamp(1.375rem, 2.4vw, 2.25rem); margin-top: 1rem; }
+  &:nth-child(even) { translate: 0 2rem; @include from($desktop) { translate: 0 6rem; } }
+  &:nth-child(3) { @include from($desktop) { translate: 0 3rem; } }
+  @media (max-width: 22.4rem) { h3 { font-size: 1.2rem; } .label { letter-spacing: 0.08em; } }
+}
+.media {
+  position: relative; aspect-ratio: 2 / 3; overflow: hidden;
+  img { object-fit: cover; filter: grayscale(1) contrast(1.05); transition: filter 0.6s, scale 0.9s var(--ease); }
+}
+.media img.lift { filter: grayscale(1) brightness(1.7); }
+.coach:hover img.lift, .coach:focus-within img.lift { filter: brightness(1.5); }
+.coach:hover img, .coach:focus-within img { filter: grayscale(0); scale: 1.04; }
+.more { position: absolute; inset: 0; z-index: 2; width: 100%; &:focus-visible { outline-offset: -4px; } }
+.role { font-weight: 700; margin-top: 0.4rem; font-size: 0.9375rem; line-height: 1.35; }
+/* Below desktop the bio sits under the photo; on desktop it slides over it. */
+.media { @media (max-width: 63.99rem) { overflow: visible; display: flex; flex-direction: column; aspect-ratio: auto; } }
+.media img { @media (max-width: 63.99rem) { position: relative !important; height: auto !important; aspect-ratio: 2 / 3; } }
+.bio {
+  font-size: 0.8125rem; color: var(--concrete-light); padding-top: 0.75rem;
+  @include from($desktop) {
+    position: absolute; inset: auto 0 0; padding: 4rem 1.25rem 1.25rem; font-size: 0.9375rem; color: var(--chalk);
+    background: linear-gradient(transparent, rgb(17 19 19 / 0.95) 45%); pointer-events: none;
+  }
+}

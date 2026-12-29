@@ -1,0 +1,39 @@
+@use "../../styles/mixins" as *;
+
+.section { background: var(--graphite); }
+.controls {
+  display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem; margin-bottom: 1.5rem;
+  p { margin-right: auto; font-variant-numeric: tabular-nums; }
+  button { width: 3rem; height: 3rem; border: 1px solid var(--rule-dark); transition: background-color 0.3s, color 0.3s; }
+  button:hover:not(:disabled) { background: var(--chalk); color: var(--obsidian); }
+  button:disabled { opacity: 0.35; cursor: default; }
+}
+.track {
+  --pad: max(var(--gutter), calc((100% - 100rem) / 2 + var(--gutter)));
+  display: flex; align-items: flex-start; gap: 1.25rem; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); padding-inline: var(--pad);
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+.zone { flex: 0 0 85%; scroll-snap-align: start; @include from($desktop) { flex-basis: min(58vw, 58rem); } }
+.media {
+  position: relative; aspect-ratio: 4 / 5; background: var(--obsidian); overflow: hidden;
+  img { object-fit: cover; }
+  @include from($tablet) { aspect-ratio: 3 / 2; }
+}
+.type {
+  @include display;
+  position: absolute; inset: auto 1.5rem 1.5rem; font-size: clamp(3rem, 8vw, 8rem); color: var(--concrete);
+}
+.caption {
+  display: grid; gap: 0.75rem 1.5rem; padding-top: 1.25rem;
+  h3 { @include display; font-size: clamp(1.75rem, 3vw, 2.75rem); display: flex; gap: 0.75rem; align-items: baseline; }
+  small { font: 700 0.75rem var(--font-body); color: var(--concrete-light); }
+  ul li { border-top: 1px solid var(--rule-dark); padding-block: 0.45rem; font-size: 0.875rem; }
+  @include from($tablet) {
+    grid-template-columns: 1.4fr 1fr;
+    h3 { grid-column: 1; }
+    > p { grid-column: 1; grid-row: 2; max-width: 24rem; }
+    > ul { grid-column: 2; grid-row: 1 / 3; }
+  }
+}

@@ -1,0 +1,23 @@
+@use "../../styles/mixins" as *;
+
+.heading {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: clamp(2.5rem, 6vw, 5rem);
+
+  @include from($desktop) { grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; }
+}
+.label {
+  display: flex; gap: 1rem; border-top: 1px solid currentColor; padding-top: 0.75rem; align-self: start;
+  @include from($desktop) { grid-column: 1 / 4; }
+}
+.title {
+  @include display;
+  font-size: clamp(2.75rem, 9vw, 7.5rem);
+  @include from($desktop) { grid-column: 4 / -1; }
+}
+.mask { display: block; overflow: hidden; padding-top: 0.04em; > span { display: block; } }
+.intro {
+  max-width: 34rem; font-size: 1.0625rem;
+  @include from($desktop) { grid-column: 4 / 10; }
+}

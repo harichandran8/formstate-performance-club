@@ -1,0 +1,23 @@
+@mixin from($bp) {
+  @media (min-width: $bp) { @content; }
+}
+
+$tablet: 48rem;   // 768px
+$desktop: 64rem;  // 1024px
+$wide: 90rem;     // 1440px
+
+@mixin display($width: 75%) {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: $width;
+  text-transform: uppercase;
+  letter-spacing: -0.012em;
+  line-height: 0.9;
+}
+
+@mixin label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}

@@ -1,0 +1,16 @@
+@use "../../styles/mixins" as *;
+
+.section { background: var(--graphite); }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; border-top: 1px solid var(--chalk); padding-top: 0.75rem; }
+.stage {
+  display: grid; align-items: center; min-height: 27rem; padding-block: 3rem;
+  @include from($tablet) { min-height: 26rem; }
+  blockquote { font-size: clamp(1.75rem, 4.4vw, 4rem); line-height: 1.15; font-weight: 500; letter-spacing: -0.03em; max-width: 22em; text-indent: -0.4em; padding-left: 0.4em; }
+  figcaption { display: grid; margin-top: 2rem; @include from($tablet) { display: flex; gap: 2rem; } }
+}
+.controls {
+  display: flex; align-items: center; gap: 0.5rem;
+  button { width: 3rem; height: 3rem; border: 1px solid var(--rule-dark); transition: background-color 0.3s, color 0.3s; }
+  button:hover { background: var(--chalk); color: var(--obsidian); }
+  p { margin-left: 1rem; }
+}

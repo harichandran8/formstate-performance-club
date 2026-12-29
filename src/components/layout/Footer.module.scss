@@ -1,0 +1,22 @@
+@use "../../styles/mixins" as *;
+
+.footer { border-top: 1px solid var(--rule-dark); padding-top: clamp(3rem, 7vw, 6rem); overflow: hidden; }
+.grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 1.5rem;
+  > :first-child, > :nth-child(3), > :last-child { grid-column: 1 / -1; }
+  @include from($tablet) { > :first-child { grid-column: 1 / -1; } > :nth-child(3), > :last-child { grid-column: auto; } grid-template-columns: repeat(3, 1fr); }
+  @include from($desktop) { grid-template-columns: 1.4fr 0.8fr 1.1fr 1.1fr; > :first-child { grid-column: auto; } }
+  h2 { margin-bottom: 1rem; }
+  li a, li span { display: inline-block; padding-block: 0.3rem; }
+  li a:hover { text-decoration: underline; }
+  dl div { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.3rem; font-size: 0.875rem; }
+  address { font-style: normal; overflow-wrap: anywhere; }
+}
+.tagline { @include display; font-size: 2.25rem; max-width: 8em; margin-bottom: 1rem; }
+.socials { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: 1rem; }
+.mark {
+  margin-top: clamp(3rem, 7vw, 6rem); overflow: hidden;
+  svg { display: block; width: 100%; height: auto; fill: var(--chalk); }
+  text { font-family: var(--font-display); font-weight: 900; font-size: 200px; font-stretch: 100%; }
+}
+.base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; padding-block: 1.5rem; font-size: 0.6875rem; }
