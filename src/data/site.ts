@@ -14,9 +14,9 @@ export const hours = [
 
 /** Replace the placeholders before using this for a real business. */
 export const contact = {
-  location: "[Your city] — street address placeholder",
-  email: "[email placeholder]",
-  phone: "[phone placeholder]",
+  location: "Trivandrum",
+  email: "formstate@gmail.com",
+  phone: "97236712**",
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") ?? "",
 };
 
